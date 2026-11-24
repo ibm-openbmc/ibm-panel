@@ -141,10 +141,16 @@ void SystemStatus::nameOwnerChangedCallback(sdbusplus::message_t& msg,
     }
 }
 
-void SystemStatus::handleBmcState(
-    [[maybe_unused]] const types::DbusVariantType& value)
+void SystemStatus::handleBmcState(const types::DbusVariantType& value)
 {
-    // ToDo: Convert value and call the dedicated StateManager API.
+    const auto* bmcState = std::get_if<std::string>(&value);
+    if (!bmcState)
+    {
+        lg2::error("Invalid type for BMC state property");
+        return;
+    }
+
+    stateManager->updateBmcState(*bmcState);
 }
 
 void SystemStatus::handleBmcRole(

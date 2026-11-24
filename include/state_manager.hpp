@@ -67,6 +67,16 @@ class StateManager
     void applySystemStatusInfo(
         const types::SystemStatusInfo& statusInfo) noexcept;
 
+    /**
+     * @brief Update the BMC state in systemState and refresh function statuses
+     *
+     * Applies the changed BMC state to systemState and updates panel function
+     * enable/disable states based on the updated systemState.
+     *
+     * @param[in] bmcState - Current BMC state read from D-Bus.
+     */
+    void updateBmcState(const std::string& bmcState) noexcept;
+
   private:
     /**
      * @brief Update the BMC standby bit in systemState.

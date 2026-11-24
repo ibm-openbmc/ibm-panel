@@ -2,6 +2,7 @@
 
 #include "const.hpp"
 
+#include <iostream>
 #include <vector>
 
 namespace panel
@@ -342,6 +343,17 @@ bool StateManager::setBootProgress(const std::string& bootProgress) noexcept
     }
 
     return systemState != oldState;
+}
+
+void StateManager::updateBmcState(const std::string& bmcState) noexcept
+{
+    const bool isStateUpdated = setBmcState(bmcState);
+    if (isStateUpdated)
+    {
+        updateFunctionStatus();
+        std::cout << "BMC state updated to [" << bmcState << "], systemState ["
+                  << systemState << "]" << std::endl;
+    }
 }
 
 } // namespace panel
