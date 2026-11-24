@@ -1,5 +1,7 @@
 #include "state_manager.hpp"
 
+#include "const.hpp"
+
 #include <vector>
 
 namespace panel
@@ -195,10 +197,80 @@ void StateManager::initPanelState() noexcept
 }
 
 void StateManager::applySystemStatusInfo(
-    [[maybe_unused]] const types::SystemStatusInfo& statusInfo) noexcept
+    const types::SystemStatusInfo& statusInfo) noexcept
 {
-    // ToDo: Map each populated field of statusInfo to its bit in systemState
-    // (power, BMC standby, PHYP runtime, operating mode, BMC role).
+    if (statusInfo.currentBmcState.has_value())
+    {
+        setBmcState(*statusInfo.currentBmcState);
+    }
+
+    if (statusInfo.bmcRole.has_value())
+    {
+        setBmcRole(*statusInfo.bmcRole);
+    }
+
+    if (statusInfo.currentPowerState.has_value())
+    {
+        // ToDo: Add setPowerState() to update systemState.
+    }
+
+    if (statusInfo.bootProgress.has_value())
+    {
+        // ToDo: Add setBootProgress() to update systemState.
+    }
+
+    if (statusInfo.operatingMode.has_value())
+    {
+        // ToDo: Add setOperatingMode() to update systemState.
+    }
+
+    // ToDo: enable/disable panel functions based on the updated systemState.
+}
+
+bool StateManager::setBmcState(const std::string& bmcState) noexcept
+{
+    const auto oldState = systemState;
+
+    if (bmcState == constants::bmcStateReady)
+    {
+        systemState |= SystemStateMask::ENABLE_BMC_STANDBY_STATE;
+    }
+    else if (bmcState == constants::bmcStateNotReady)
+    {
+        systemState &= SystemStateMask::DISABLE_BMC_STANDBY_STATE;
+    }
+
+    return systemState != oldState;
+}
+
+bool StateManager::setBmcRole(const std::string& bmcRole) noexcept
+{
+    // An empty role carries no information; keep the current role bits.
+    if (bmcRole.empty())
+    {
+        return false;
+    }
+
+    const auto oldState = systemState;
+
+    // Clear all three role bits then set the one that matches the role.
+    systemState &= ~constants::roleMask;
+
+    if (bmcRole == constants::bmcRoleActive)
+    {
+        systemState |= SystemStateMask::ENABLE_ACTIVE_MODE;
+    }
+    else if (bmcRole == constants::bmcRolePassive)
+    {
+        systemState |= SystemStateMask::ENABLE_PASSIVE_MODE;
+    }
+    else
+    {
+        // Role not yet determined or unrecognised — treat as Unknown.
+        systemState |= SystemStateMask::ENABLE_UNKNOWN_MODE;
+    }
+
+    return systemState != oldState;
 }
 
 } // namespace panel

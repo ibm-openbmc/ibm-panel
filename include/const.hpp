@@ -58,6 +58,18 @@ static constexpr auto bmcRedundancyInterface =
 
 static constexpr auto VALUE_0 = 0;
 
+// xyz.openbmc_project.State.BMC CurrentBMCState enum values
+static constexpr auto bmcStateReady =
+    "xyz.openbmc_project.State.BMC.BMCState.Ready";
+static constexpr auto bmcStateNotReady =
+    "xyz.openbmc_project.State.BMC.BMCState.NotReady";
+
+// xyz.openbmc_project.State.BMC.Redundancy Role enum values
+static constexpr auto bmcRoleActive =
+    "xyz.openbmc_project.State.BMC.Redundancy.Role.Active";
+static constexpr auto bmcRolePassive =
+    "xyz.openbmc_project.State.BMC.Redundancy.Role.Passive";
+
 // D-Bus service
 static constexpr auto dbusService = "org.freedesktop.DBus";
 static constexpr auto dbusObjectPath = "/org/freedesktop/DBus";
