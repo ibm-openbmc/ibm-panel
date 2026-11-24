@@ -59,6 +59,8 @@ class StateManager
      *
      * Only the fields of @p statusInfo that hold a value are applied; the bits
      * corresponding to fields that are std::nullopt are left unchanged.
+     * Each function in @ref panelFunctions will be enabled or disabled based
+     * on the updated systemState.
      *
      * @param[in] statusInfo - System status information read from D-Bus.
      */
@@ -91,6 +93,16 @@ class StateManager
      * @return true if systemState changed, false otherwise.
      */
     bool setBmcRole(const std::string& bmcRole) noexcept;
+
+    /**
+     * @brief Enable or disable each panel function based on systemState.
+     *
+     * Iterates @ref panelFunctions and sets functionActiveState for each
+     * entry: a function whose functionEnableMask is non-zero is active only
+     * when every required bit (combined with functionEnabledByPhyp) is set
+     * in systemState.
+     */
+    void updateFunctionStatus() noexcept;
 
     /**
      * @brief Initializes panel state members to their default values
