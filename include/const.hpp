@@ -64,6 +64,16 @@ static constexpr auto bmcStateReady =
 static constexpr auto bmcStateNotReady =
     "xyz.openbmc_project.State.BMC.BMCState.NotReady";
 
+// xyz.openbmc_project.State.Chassis CurrentPowerState enum values
+static constexpr auto chassisPowerStateOn =
+    "xyz.openbmc_project.State.Chassis.PowerState.On";
+static constexpr auto chassisPowerStateOff =
+    "xyz.openbmc_project.State.Chassis.PowerState.Off";
+
+// xyz.openbmc_project.State.Boot.Progress BootProgress enum values
+static constexpr auto bootProgressOsRunning =
+    "xyz.openbmc_project.State.Boot.Progress.ProgressStages.OSRunning";
+
 // xyz.openbmc_project.State.BMC.Redundancy Role enum values
 static constexpr auto bmcRoleActive =
     "xyz.openbmc_project.State.BMC.Redundancy.Role.Active";

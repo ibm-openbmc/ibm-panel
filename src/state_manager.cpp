@@ -211,12 +211,12 @@ void StateManager::applySystemStatusInfo(
 
     if (statusInfo.currentPowerState.has_value())
     {
-        // ToDo: Add setPowerState() to update systemState.
+        setPowerState(*statusInfo.currentPowerState);
     }
 
     if (statusInfo.bootProgress.has_value())
     {
-        // ToDo: Add setBootProgress() to update systemState.
+        setBootProgress(*statusInfo.bootProgress);
     }
 
     if (statusInfo.operatingMode.has_value())
@@ -305,6 +305,40 @@ bool StateManager::setOperatingMode(const std::string& operatingMode) noexcept
         // Any value other than "Manual" (e.g. "Normal" or empty) means
         // Normal mode, so clear the manual mode bit.
         systemState &= SystemStateMask::DISABLE_MANUAL_MODE;
+    }
+
+    return systemState != oldState;
+}
+
+bool StateManager::setPowerState(const std::string& powerState) noexcept
+{
+    const auto oldState = systemState;
+
+    if (powerState == constants::chassisPowerStateOn)
+    {
+        systemState |= SystemStateMask::ENABLE_POWER_STATE;
+    }
+    else if (powerState == constants::chassisPowerStateOff)
+    {
+        systemState &= SystemStateMask::DISABLE_POWER_STATE;
+    }
+
+    // Any other value leaves the power state bit unchanged.
+
+    return systemState != oldState;
+}
+
+bool StateManager::setBootProgress(const std::string& bootProgress) noexcept
+{
+    const auto oldState = systemState;
+
+    if (bootProgress == constants::bootProgressOsRunning)
+    {
+        systemState |= SystemStateMask::ENABLE_PHYP_RUNTIME_STATE;
+    }
+    else
+    {
+        systemState &= SystemStateMask::DISABLE_PHYP_RUNTIME_STATE;
     }
 
     return systemState != oldState;
