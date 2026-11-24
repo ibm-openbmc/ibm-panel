@@ -356,4 +356,18 @@ void StateManager::updateBmcState(const std::string& bmcState) noexcept
     }
 }
 
+void StateManager::updateBmcRole(const std::string& role) noexcept
+{
+    const bool isStateChanged = setBmcRole(role);
+
+    if (isStateChanged)
+    {
+        updateFunctionStatus();
+        std::cout << "BMC role updated to [" << role << "], systemState ["
+                  << systemState << "]" << std::endl;
+
+        // Todo: Handle LCD ownership change for multi BMC system.
+    }
+}
+
 } // namespace panel
