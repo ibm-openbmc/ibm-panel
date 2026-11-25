@@ -26,6 +26,9 @@ namespace panel
  * watches these properties and hands each value to a dedicated handler
  * function for that property. The handler is responsible for converting the
  * value and updating the system status in StateManager.
+ *
+ * Only properties that impact the @c systemState member of StateManager are
+ * listened to.
  */
 class SystemStatus
 {
