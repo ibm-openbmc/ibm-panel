@@ -268,6 +268,29 @@ void SystemStatus::propertiesChangedCallback(
 {
     try
     {
+        // Ignore the signal if it was not sent by the service from the config
+        // JSON.
+        const char* sender = msg.get_sender();
+        if (sender == nullptr)
+        {
+            return;
+        }
+
+        const auto serviceOwnerResult = utils::getNameOwner(service);
+        if (!serviceOwnerResult || serviceOwnerResult->empty())
+        {
+            lg2::error("Unable to get owner of service [{SRV}], ignoring "
+                       "PropertiesChanged [{PATH}] [{INTF}]",
+                       "SRV", service, "PATH", objectPath, "INTF", interface);
+            return;
+        }
+
+        // Signal sent by some other service: ignore silently.
+        if (serviceOwnerResult.value() != sender)
+        {
+            return;
+        }
+
         std::string signalInterface;
         std::map<std::string, types::DbusVariantType> changedProperties;
         msg.read(signalInterface, changedProperties);
