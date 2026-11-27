@@ -51,11 +51,12 @@ inline std::string getErrCodeMsg(const uint16_t& errCode) noexcept
  *
  * @return - Value read from Dbus, if success.
  *           corresponding error code is returned in failure case.
+ *
+ * @throw exception
  */
 inline std::expected<types::DbusVariantType, error_code>
     readDbusProperty(const std::string& service, const std::string& objectPath,
-                     const std::string& interface,
-                     const std::string& property) noexcept
+                     const std::string& interface, const std::string& property)
 {
     types::DbusVariantType propertyValue;
 
@@ -100,9 +101,11 @@ inline std::expected<types::DbusVariantType, error_code>
  *
  * @return hex string on success, corresponding error code is returned on
  * failure.
+ *
+ * @throw exception
  */
 inline std::expected<std::string, error_code>
-    bytesToHexString(const types::Binary& bytes) noexcept
+    bytesToHexString(const types::Binary& bytes)
 {
     try
     {
@@ -131,8 +134,10 @@ inline std::expected<std::string, error_code>
  *
  * @return IM value as hex string, corresponding error code is returned on
  * failure.
+ *
+ * @throw exception
  */
-inline std::expected<std::string, error_code> getSystemIm() noexcept
+inline std::expected<std::string, error_code> getSystemIm()
 {
     const auto res =
         readDbusProperty(constants::pimService, constants::systemInvPath,
@@ -158,9 +163,11 @@ inline std::expected<std::string, error_code> getSystemIm() noexcept
  * @param[in] errIntf - Error Interface name
  * @param[in] severity -  Severity of the event
  * @param[in] additionalData - Additional information of PEL
+ *
+ * @throw exception
  */
 inline void createPEL(const std::string& errIntf, const std::string& severity,
-                      const types::PelAdditionalData& additionalData) noexcept
+                      const types::PelAdditionalData& additionalData)
 {
     try
     {
@@ -202,9 +209,11 @@ inline std::string getPanelConfigPath(const std::string& im) noexcept
  *
  * @return Parsed JSON object on success; corresponding error code on
  * failure.
+ *
+ * @throw exception
  */
 inline std::expected<nlohmann::json, error_code>
-    getParsedJson(const std::string& filePath) noexcept
+    getParsedJson(const std::string& filePath)
 {
     if (filePath.empty())
     {
@@ -494,9 +503,10 @@ inline std::expected<void, error_code>
  * @param[in] gpioName - Name of the GPIO line.
  *
  * @return gpio value on successful read operation, error code otherwise.
+ *
+ * @throw exception
  */
-inline std::expected<int, error_code>
-    readGpio(std::string_view gpioName) noexcept
+inline std::expected<int, error_code> readGpio(std::string_view gpioName)
 {
     try
     {
@@ -535,9 +545,11 @@ inline std::expected<int, error_code>
  *
  * @return true if the panel is present, false if absent, error code in case
  * of any failure while reading the panel presence.
+ *
+ * @throw exception
  */
 inline std::expected<bool, error_code>
-    readPanelPresence(const nlohmann::json& configJson) noexcept
+    readPanelPresence(const nlohmann::json& configJson)
 {
     if (!configJson.contains("gpioPresence"))
     {
