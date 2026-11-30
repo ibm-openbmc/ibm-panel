@@ -111,8 +111,11 @@ void setTransportKeyForMultiBmcSystem(const auto& transport) noexcept
         }
         else if (const auto val = std::get_if<size_t>(&positionRes.value()))
         {
+            // Until microcode can report panel control, the BMC at position 0
+            // is given panel control.
             if (*val == constants::VALUE_0)
             {
+                lg2::info("BMC at position 0 owns the panel control.");
                 transport->setTransportKey(true);
                 return;
             }
@@ -207,6 +210,8 @@ void initPanel(std::shared_ptr<sdbusplus::asio::connection>& conn,
         }
         else if (panelPresenceRes.value())
         {
+            lg2::info("LCD Panel detected as present.");
+
             // For redundant-BMC systems, enable the transport key only if the
             // current BMC owns the panel control.
             if (std::ranges::contains(constants::redundantBmcSystemImList,
