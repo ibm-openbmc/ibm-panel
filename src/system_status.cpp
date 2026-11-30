@@ -11,7 +11,7 @@
 
 namespace panel
 {
-void SystemStatus::initialize() noexcept
+void SystemStatus::initialize()
 {
     try
     {
@@ -92,7 +92,7 @@ void SystemStatus::createNameOwnerChangedListener(const std::string& service)
 }
 
 void SystemStatus::nameOwnerChangedCallback(sdbusplus::message_t& msg,
-                                            const std::string& service) noexcept
+                                            const std::string& service)
 {
     try
     {
@@ -153,10 +153,11 @@ void SystemStatus::handleBmcRole(
     // ToDo: Convert value and call the dedicated StateManager API.
 }
 
-void SystemStatus::dispatchProperty(
-    const std::string& service, const std::string& objectPath,
-    const std::string& interface, const std::string& property,
-    const types::DbusVariantType& value) noexcept
+void SystemStatus::dispatchProperty(const std::string& service,
+                                    const std::string& objectPath,
+                                    const std::string& interface,
+                                    const std::string& property,
+                                    const types::DbusVariantType& value)
 {
     try
     {
@@ -207,7 +208,7 @@ void SystemStatus::dispatchProperty(
     }
 }
 
-bool SystemStatus::isServiceRunning(const std::string& service) noexcept
+bool SystemStatus::isServiceRunning(const std::string& service)
 {
     try
     {
@@ -257,7 +258,7 @@ void SystemStatus::createPropertiesChangedListener(
 void SystemStatus::propertiesChangedCallback(
     sdbusplus::message_t& msg, const std::string& service,
     const std::string& objectPath, const std::string& interface,
-    const std::vector<std::string>& properties) noexcept
+    const std::vector<std::string>& properties)
 {
     try
     {

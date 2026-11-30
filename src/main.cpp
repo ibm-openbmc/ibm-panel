@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <boost/asio/io_context.hpp>
 #include <format>
+#include <iostream>
 #include <limits>
 #include <memory>
 #include <nlohmann/json.hpp>
@@ -82,8 +83,10 @@ types::RoleType getDefaultPanelRole(const std::string& im)
  * i2c bus.
  *
  * @param[in] transport - The transport object.
+ *
+ * @throw exception
  */
-void setTransportKeyForMultiBmcSystem(const auto& transport) noexcept
+void setTransportKeyForMultiBmcSystem(const auto& transport)
 {
     std::string errMessage{};
     try
@@ -150,9 +153,11 @@ void setTransportKeyForMultiBmcSystem(const auto& transport) noexcept
  *
  * @param[out] ctx - PanelContext to populate. Members are left unchanged
  *                   on failure.
+ *
+ * @throw exception
  */
 void initPanel(std::shared_ptr<sdbusplus::asio::connection>& conn,
-               PanelContext& ctx) noexcept
+               PanelContext& ctx)
 {
     try
     {
@@ -279,8 +284,9 @@ int main()
     }
     catch (const std::exception& ex)
     {
-        lg2::error("Panel application terminated due to exception: {ERROR}",
-                   "ERROR", ex.what());
+        // lg2 itself can throw, so avoid it inside the final catch handler.
+        std::cout << "Panel application terminated due to exception: "
+                  << ex.what() << std::endl;
         return -1;
     }
 

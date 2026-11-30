@@ -43,6 +43,8 @@ class Transport
      * the requirement.
      *
      * @param[in] keyValue - boolean to activate/deactivate the transportKey.
+     *
+     * @throw exception
      */
     void setTransportKey(bool keyValue);
 

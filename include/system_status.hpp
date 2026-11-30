@@ -77,8 +77,10 @@ class SystemStatus
      * Since the listeners are created by iterating over the config JSON,
      * a new dbus property can be monitored by adding it to the JSON and
      * providing a dedicated handler function for it.
+     *
+     * @throw exception
      */
-    void initialize() noexcept;
+    void initialize();
 
   private:
     /**
@@ -107,12 +109,14 @@ class SystemStatus
      * @param[in] interface - D-Bus interface name.
      * @param[in] property - Property name.
      * @param[in] value - Value read from D-Bus.
+     *
+     * @throw exception
      */
     void dispatchProperty(const std::string& service,
                           const std::string& objectPath,
                           const std::string& interface,
                           const std::string& property,
-                          const types::DbusVariantType& value) noexcept;
+                          const types::DbusVariantType& value);
 
     /**
      * @brief Create a NameOwnerChanged listener for the given D-Bus service
@@ -138,9 +142,11 @@ class SystemStatus
      *
      * @param[in] msg - NameOwnerChanged signal message.
      * @param[in] service - D-Bus service name this signal was registered for.
+     *
+     * @throw exception
      */
     void nameOwnerChangedCallback(sdbusplus::message_t& msg,
-                                  const std::string& service) noexcept;
+                                  const std::string& service);
 
     /**
      * @brief Check whether a D-Bus service is currently running
@@ -148,8 +154,10 @@ class SystemStatus
      * @param[in] service - D-Bus service name to check.
      *
      * @return true if the service is running; false otherwise.
+     *
+     * @throw exception
      */
-    bool isServiceRunning(const std::string& service) noexcept;
+    bool isServiceRunning(const std::string& service);
 
     /**
      * @brief Create a property changed listener
@@ -182,11 +190,14 @@ class SystemStatus
      * @param[in] objectPath - D-Bus object path.
      * @param[in] interface - D-Bus interface name.
      * @param[in] properties - Names of the properties to act on.
+     *
+     * @throw exception
      */
-    void propertiesChangedCallback(
-        sdbusplus::message_t& msg, const std::string& service,
-        const std::string& objectPath, const std::string& interface,
-        const std::vector<std::string>& properties) noexcept;
+    void propertiesChangedCallback(sdbusplus::message_t& msg,
+                                   const std::string& service,
+                                   const std::string& objectPath,
+                                   const std::string& interface,
+                                   const std::vector<std::string>& properties);
 
     /**
      * @brief Read current D-Bus property value and store
