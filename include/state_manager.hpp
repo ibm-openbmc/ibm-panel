@@ -32,7 +32,7 @@ class StateManager
      *
      * @param[in] transport - Transport object used to communicate with the
      * panel.
-     @param[in] defaultRole - Default role of the system.
+     * @param[in] defaultRole - Default role of the system.
      *
      * @note @p defaultRole initialises systemState to `constants::roleUnknown`
      * (Unknown role — when BMC role is not yet determined) for redundant-BMC
@@ -66,6 +66,32 @@ class StateManager
         const types::SystemStatusInfo& statusInfo) noexcept;
 
   private:
+    /**
+     * @brief Update the BMC standby bit in systemState.
+     *
+     * Sets BMC STANDBY state when @p bmcState indicates the BMC is
+     * ready; clears it only when the BMC is not ready. Any other
+     * state leaves the bit unchanged.
+     *
+     * @param[in] bmcState - Current BMC state.
+     *
+     * @return true if systemState changed, false otherwise.
+     */
+    bool setBmcState(const std::string& bmcState) noexcept;
+
+    /**
+     * @brief Update the BMC role bits in systemState.
+     *
+     * Clears Active, Passive and Unknown role bits then sets the bit that
+     * corresponds to @p bmcRole. An empty @p bmcRole is ignored and the
+     * role bits are left unchanged.
+     *
+     * @param[in] bmcRole - Current BMC role.
+     *
+     * @return true if systemState changed, false otherwise.
+     */
+    bool setBmcRole(const std::string& bmcRole) noexcept;
+
     /**
      * @brief Initializes panel state members to their default values
      *
