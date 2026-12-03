@@ -70,6 +70,9 @@ static constexpr auto bmcRoleActive =
 static constexpr auto bmcRolePassive =
     "xyz.openbmc_project.State.BMC.Redundancy.Role.Passive";
 
+// BaseBIOSTable system operating mode attribute
+static constexpr auto operatingModeManual = "Manual";
+
 // D-Bus service
 static constexpr auto dbusService = "org.freedesktop.DBus";
 static constexpr auto dbusObjectPath = "/org/freedesktop/DBus";

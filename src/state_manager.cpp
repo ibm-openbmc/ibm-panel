@@ -221,7 +221,7 @@ void StateManager::applySystemStatusInfo(
 
     if (statusInfo.operatingMode.has_value())
     {
-        // ToDo: Add setOperatingMode() to update systemState.
+        setOperatingMode(*statusInfo.operatingMode);
     }
 
     updateFunctionStatus();
@@ -290,6 +290,24 @@ void StateManager::updateFunctionStatus() noexcept
             }
         }
     }
+}
+
+bool StateManager::setOperatingMode(const std::string& operatingMode) noexcept
+{
+    const auto oldState = systemState;
+
+    if (operatingMode == constants::operatingModeManual)
+    {
+        systemState |= SystemStateMask::ENABLE_MANUAL_MODE;
+    }
+    else
+    {
+        // Any value other than "Manual" (e.g. "Normal" or empty) means
+        // Normal mode, so clear the manual mode bit.
+        systemState &= SystemStateMask::DISABLE_MANUAL_MODE;
+    }
+
+    return systemState != oldState;
 }
 
 } // namespace panel

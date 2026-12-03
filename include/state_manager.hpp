@@ -105,6 +105,18 @@ class StateManager
     void updateFunctionStatus() noexcept;
 
     /**
+     * @brief Update the operating mode bit in systemState.
+     *
+     * Sets the manual mode bit when @p operatingMode indicates the system is
+     * in Manual mode; clears it otherwise.
+     *
+     * @param[in] operatingMode - Current system operating mode.
+     *
+     * @return true if systemState changed, false otherwise.
+     */
+    bool setOperatingMode(const std::string& operatingMode) noexcept;
+
+    /**
      * @brief Initializes panel state members to their default values
      *
      * Populates @ref panelFunctions from the static functionality list,
