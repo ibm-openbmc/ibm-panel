@@ -224,7 +224,7 @@ void StateManager::applySystemStatusInfo(
         // ToDo: Add setOperatingMode() to update systemState.
     }
 
-    // ToDo: enable/disable panel functions based on the updated systemState.
+    updateFunctionStatus();
 }
 
 bool StateManager::setBmcState(const std::string& bmcState) noexcept
@@ -271,6 +271,25 @@ bool StateManager::setBmcRole(const std::string& bmcRole) noexcept
     }
 
     return systemState != oldState;
+}
+
+void StateManager::updateFunctionStatus() noexcept
+{
+    for (auto& aFunction : panelFunctions)
+    {
+        if (aFunction.functionEnableMask != 0x00)
+        {
+            if (((systemState | aFunction.functionEnabledByPhyp) &
+                 aFunction.functionEnableMask) == aFunction.functionEnableMask)
+            {
+                aFunction.functionActiveState = true;
+            }
+            else
+            {
+                aFunction.functionActiveState = false;
+            }
+        }
+    }
 }
 
 } // namespace panel
