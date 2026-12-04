@@ -82,6 +82,31 @@ class StateManager
     bool setBmcState(const std::string& bmcState) noexcept;
 
     /**
+     * @brief Update the power state bit in systemState.
+     *
+     * Sets the power state bit when @p powerState indicates the chassis
+     * power is On; clears it when it is Off. Other values leave the bit
+     * unchanged.
+     *
+     * @param[in] powerState - Current chassis power state.
+     *
+     * @return true if systemState changed, false otherwise.
+     */
+    bool setPowerState(const std::string& powerState) noexcept;
+
+    /**
+     * @brief Update the PHYP runtime bit in systemState.
+     *
+     * Sets the PHYP runtime bit when @p bootProgress indicates the OS is
+     * running; clears it otherwise.
+     *
+     * @param[in] bootProgress - Current boot progress stage.
+     *
+     * @return true if systemState changed, false otherwise.
+     */
+    bool setBootProgress(const std::string& bootProgress) noexcept;
+
+    /**
      * @brief Update the BMC role bits in systemState.
      *
      * Clears Active, Passive and Unknown role bits then sets the bit that
