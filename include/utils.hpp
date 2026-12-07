@@ -597,5 +597,42 @@ inline std::expected<types::BiosParams, error_code>
     // ToDo: Read BaseBIOSTable from D-Bus and extract system parameters.
     return std::unexpected(error_code::DBUS_FAILURE);
 }
+
+/**
+ * @brief API to get the unique connection name owning a D-Bus service.
+ *
+ * @param[in] service - Well-known D-Bus service name, e.g.
+ * "xyz.openbmc_project.State.BMC".
+ *
+ * @return Unique connection name (e.g. ":1.42") of the service owner on
+ * success; corresponding error code on failure.
+ */
+inline std::expected<std::string, error_code>
+    getNameOwner(const std::string& service)
+{
+    if (service.empty())
+    {
+        return std::unexpected(error_code::INVALID_INPUT_PARAMETER);
+    }
+
+    try
+    {
+        auto bus = sdbusplus::bus::new_default();
+        auto method = bus.new_method_call(
+            constants::dbusService, constants::dbusObjectPath,
+            constants::dbusInterface, "GetNameOwner");
+        method.append(service);
+
+        auto result = bus.call(method);
+        return result.unpack<std::string>();
+    }
+    catch (const std::exception& ex)
+    {
+        lg2::error("Failed to get name owner of service [{SRV}]: {ERROR}",
+                   "SRV", service, "ERROR", ex);
+        return std::unexpected(error_code::DBUS_FAILURE);
+    }
+}
+
 } // namespace utils
 } // namespace panel
