@@ -88,6 +88,16 @@ class StateManager
      */
     void updateBmcRole(const std::string& role) noexcept;
 
+    /**
+     * @brief Update the PHYP runtime bit on a BootProgress change
+     *
+     * Applies the boot progress to systemState and updates panel function
+     * enable/disable states based on the updated systemState.
+     *
+     * @param[in] bootProgress - Current boot progress stage read from D-Bus.
+     */
+    void updateBootProgress(const std::string& bootProgress) noexcept;
+
   private:
     /**
      * @brief Update the BMC standby bit in systemState.

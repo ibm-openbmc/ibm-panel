@@ -2,6 +2,7 @@
 
 #include "const.hpp"
 
+#include <format>
 #include <iostream>
 #include <vector>
 
@@ -367,6 +368,22 @@ void StateManager::updateBmcRole(const std::string& role) noexcept
                   << systemState << "]" << std::endl;
 
         // Todo: Handle LCD ownership change for multi BMC system.
+    }
+}
+
+void StateManager::updateBootProgress(const std::string& bootProgress) noexcept
+{
+    const bool isStateChanged = setBootProgress(bootProgress);
+
+    if (isStateChanged)
+    {
+        updateFunctionStatus();
+
+        // TODO: Remove this debug log after initial testing.
+        std::cout << std::format(
+                         "Boot progress updated to [{}], systemState [{}]",
+                         bootProgress, systemState)
+                  << std::endl;
     }
 }
 

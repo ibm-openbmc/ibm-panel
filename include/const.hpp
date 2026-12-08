@@ -56,6 +56,11 @@ static constexpr auto bmcRedundancyObjectPath =
 static constexpr auto bmcRedundancyInterface =
     "xyz.openbmc_project.State.BMC.Redundancy";
 
+static constexpr auto hostStateServiceName = "xyz.openbmc_project.State.Host";
+static constexpr auto hostStateObjectPath = "/xyz/openbmc_project/state/host0";
+static constexpr auto bootProgressInterface =
+    "xyz.openbmc_project.State.Boot.Progress";
+
 static constexpr auto VALUE_0 = 0;
 
 // xyz.openbmc_project.State.BMC CurrentBMCState enum values

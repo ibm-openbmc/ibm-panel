@@ -98,6 +98,15 @@ class SystemStatus
     void handleBmcRole(const types::DbusVariantType& value);
 
     /**
+     * @brief Handle the host BootProgress property
+     *
+     * @param[in] value - Value read from D-Bus.
+     *
+     * @throw exception
+     */
+    void handleBootProgress(const types::DbusVariantType& value);
+
+    /**
      * @brief Call the StateManager API dedicated to a property
      *
      * Looks up the handler registered for @p service, @p objectPath,

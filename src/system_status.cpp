@@ -165,6 +165,18 @@ void SystemStatus::handleBmcRole(const types::DbusVariantType& value)
     stateManager->updateBmcRole(*role);
 }
 
+void SystemStatus::handleBootProgress(const types::DbusVariantType& value)
+{
+    const auto* bootProgress = std::get_if<std::string>(&value);
+    if (!bootProgress)
+    {
+        lg2::error("BootProgress property has an unexpected type");
+        return;
+    }
+
+    stateManager->updateBootProgress(*bootProgress);
+}
+
 void SystemStatus::dispatchProperty(const std::string& service,
                                     const std::string& objectPath,
                                     const std::string& interface,
@@ -196,6 +208,10 @@ void SystemStatus::dispatchProperty(const std::string& service,
                                  constants::bmcRedundancyObjectPath,
                                  constants::bmcRedundancyInterface, "Role",
                                  &SystemStatus::handleBmcRole},
+            PropertyHandlerEntry{
+                constants::hostStateServiceName, constants::hostStateObjectPath,
+                constants::bootProgressInterface, "BootProgress",
+                &SystemStatus::handleBootProgress},
         };
 
         const auto it = std::ranges::find_if(handlers, [&](const auto& entry) {
