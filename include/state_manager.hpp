@@ -77,6 +77,17 @@ class StateManager
      */
     void updateBmcState(const std::string& bmcState) noexcept;
 
+    /**
+     * @brief Update the BMC role bit in the system state
+     *
+     * Updates the BMC role bit in systemState from the received role value and
+     * updates panel function enable/disable states based on the updated BMC
+     * role.
+     *
+     * @param[in] role - BMC role value as read from D-Bus.
+     */
+    void updateBmcRole(const std::string& role) noexcept;
+
   private:
     /**
      * @brief Update the BMC standby bit in systemState.

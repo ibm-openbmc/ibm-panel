@@ -153,10 +153,16 @@ void SystemStatus::handleBmcState(const types::DbusVariantType& value)
     stateManager->updateBmcState(*bmcState);
 }
 
-void SystemStatus::handleBmcRole(
-    [[maybe_unused]] const types::DbusVariantType& value)
+void SystemStatus::handleBmcRole(const types::DbusVariantType& value)
 {
-    // ToDo: Convert value and call the dedicated StateManager API.
+    const auto* role = std::get_if<std::string>(&value);
+    if (!role)
+    {
+        lg2::error("BMC role property has an unexpected type");
+        return;
+    }
+
+    stateManager->updateBmcRole(*role);
 }
 
 void SystemStatus::dispatchProperty(const std::string& service,
