@@ -94,3 +94,5 @@ executable(
     include_directories: ['include'],
     install: true,
 )
+
+subdir('panel-tool')
