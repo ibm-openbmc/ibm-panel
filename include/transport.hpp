@@ -1,9 +1,13 @@
 #pragma once
 
+#include "error_codes.hpp"
 #include "types.hpp"
 
 #include <unistd.h>
 
+#include <cstdint>
+#include <expected>
+#include <filesystem>
 #include <string>
 
 namespace panel
@@ -32,6 +36,17 @@ class Transport
      */
     Transport() noexcept;
 
+    /**
+     * @brief Parameterized constructor
+     *
+     * Creates a Transport instance for the given i2c device.
+     *
+     * @param[in] devPath - i2c device path of the panel microcontroller.
+     * @param[in] devAddress - i2c address of the panel microcontroller.
+     */
+    Transport(const std::filesystem::path& devPath,
+              uint8_t devAddress) noexcept;
+
     /** @brief Destructor */
     ~Transport() noexcept;
 
@@ -48,6 +63,30 @@ class Transport
      */
     void setTransportKey(bool keyValue);
 
+    /** @brief  API to setup I2C communication with panel micro controller.
+     *
+     * This API sets up the I2C communication with the panel micro-controller
+     * device. It does so by opening the device and configuring the device as an
+     * I2C slave.
+     *
+     * @return An object of type std::expected. On success, this encapsulates
+     * void. On failure, this encapsulates an error code.
+     */
+    std::expected<void, error_code> panelI2CSetup() noexcept;
+
+    /** @brief  API to write to the panel micro controller via I2C bus.
+     *
+     * This API does raw i2c writes of the panel commands to the panel's micro
+     * controller.
+     *
+     * @param[in] buffer - data that needs to be sent to the panel.
+     *
+     * @return An object of type std::expected. On success, this encapsulates
+     * void. On failure, this encapsulates an error code.
+     */
+    std::expected<void, error_code>
+        panelI2CWrite(const types::Binary& buffer) const noexcept;
+
   private:
     /**
      * @brief The transportKey tells if the i2c bus is ready to use or not
@@ -56,5 +95,19 @@ class Transport
      * i2c bus. Otherwise transport class can't be used for i2c operation.
      */
     bool transportKey = false;
+
+    /**
+     * @brief i2c device path of LCD panel microcontroller
+     *
+     * This device path is used by the Transport class for communicating with
+     * the LCD panel's onboard microcontroller
+     */
+    const std::filesystem::path devPath{};
+
+    /** @brief Panel device address */
+    const uint8_t devAddress{0};
+
+    /** @brief The panel's file descriptor */
+    int panelFileDescriptor{-1};
 };
 } // namespace panel
