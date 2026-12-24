@@ -202,10 +202,14 @@ void initPanel(std::shared_ptr<sdbusplus::asio::connection>& conn,
         const types::RoleType defaultRole =
             getDefaultPanelRole(imResult.value());
 
-        // TODO: Pass real devPath, devAddr and fruPath once available.
-        ctx.transport = std::make_shared<panel::Transport>();
-
         const auto& lcdPanelJson = configResult.value()["lcdPanel"];
+
+        // The JSON has already been validated, so the tags below exist.
+        ctx.transport = std::make_shared<panel::Transport>(
+            lcdPanelJson.at("devicePath").get<std::string>(),
+            lcdPanelJson.at("deviceAddress").get<uint8_t>(),
+            lcdPanelJson.at("objectPath").get<std::string>());
+
         const auto panelPresenceRes = utils::readPanelPresence(lcdPanelJson);
 
         if (!panelPresenceRes)
